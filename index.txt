@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Our Love Story — Anshlika Apoorav Guleria</title>
+<style>
+  :root{
+    --bg1:#ffe6f0; --bg2:#ffdfe9; --accent:#d63384; --muted:#5b3b3d;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,var(--bg1) 0%, var(--bg2) 60%);
+    color:#2b1a1a;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:url('https://upload.wikimedia.org/wikipedia/commons/7/7e/Pink_lotus_flower.svg');
+    background-repeat:repeat;
+    background-size:220px;
+    opacity:0.06;
+    pointer-events:none;
+    z-index:0;
+  }
+  header{padding:22px 18px 6px;text-align:center;z-index:2;position:relative}
+  h1{margin:6px 0;font-size:30px;color:var(--accent);letter-spacing:.4px}
+  p.lead{margin:6px 0 0;color:var(--muted);font-size:15px}
+  main{padding:18px;max-width:980px;margin:0 auto;position:relative;z-index:2}
+  .screen{display:none;padding:18px 12px;min-height:68vh}
+  .active{display:block}
+  .card{background:rgba(255,255,255,0.95);border-radius:12px;padding:20px;margin:14px auto;box-shadow:0 12px 30px rgba(0,0,0,0.06);max-width:860px}
+  .story-part{display:none;font-size:18px;line-height:1.7;color:#2b1a1a;margin:14px 0;padding:16px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(255,255,255,0.94));border:1px solid rgba(214,51,132,0.03)}
+  .story-part.show{display:block;animation:reveal .6s ease-out}
+  @keyframes reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+  .btn{background:linear-gradient(90deg,var(--accent),#ff6b9d);color:#fff;border:none;padding:11px 20px;border-radius:999px;font-weight:700;cursor:pointer;box-shadow:0 10px 26px rgba(214,51,132,0.12);transition:transform .12s ease,box-shadow .12s ease}
+  .btn:active{transform:translateY(2px) scale(.99)}
+  .btn:focus{outline:3px solid rgba(214,51,132,0.12);outline-offset:3px}
+  .btn.secondary{background:transparent;color:var(--accent);border:2px solid rgba(214,51,132,0.12);box-shadow:none}
+  .hidden-heart{position:absolute;font-size:26px;color:#ff195f;cursor:pointer;transition:transform .28s ease,opacity .4s ease}
+  .floating{position:fixed;font-size:20px;pointer-events:none;opacity:0.85;z-index:1}
+  .quiz .options{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .quiz .options button{padding:10px 14px;border-radius:12px;border:1px solid rgba(214,51,132,0.12);cursor:pointer;background:white;transition:all .18s ease}
+  .quiz .options button:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(214,51,132,0.08)}
+  .quiz .options button.selected{background:linear-gradient(90deg,var(--accent),#ff6b9d);color:#fff;font-weight:700;box-shadow:0 10px 28px rgba(214,51,132,0.18)}
+  .checkboxes{display:inline-block;text-align:left;margin-top:10px}
+  .checkboxes label{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:16px;cursor:pointer;transition:background .12s ease,border-radius .12s ease}
+  .checkboxes input[type="checkbox"]{width:18px;height:18px;cursor:pointer}
+  .checkboxes input[type="checkbox"]:checked + span{color:var(--accent);font-weight:700}
+  input[type="range"]{width:300px}
+  #loveValue{font-weight:700;color:var(--accent);margin-left:10px;font-size:18px;display:inline-block;min-width:60px;text-align:center}
+  .final-proposal{padding:18px;border-radius:12px;background:rgba(255,255,255,0.98);text-align:center}
+  .proposal-name{font-weight:800;color:#8b1e48;margin-top:8px;font-size:20px}
+  .confetti{position:fixed;pointer-events:none;z-index:9999}
+  @media (max-width:780px){
+    input[type=range]{width:220px}
+    h1{font-size:22px}
+    .card{padding:14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Our Love Story</h1>
+  <p class="lead">A slow guided experience crafted for Anshlika</p>
+</header>
+
+<main>
+  <!-- welcome -->
+  <section id="welcome" class="screen active">
+    <div class="card" role="region" aria-labelledby="welcomeTitle">
+      <h2 id="welcomeTitle" style="margin:0;color:var(--accent)">Hi Beautiful Anshlika</h2>
+      <p style="color:var(--muted)">Click begin when you are ready to read our story slowly</p>
+      <div class="controls">
+        <button class="btn" id="beginBtn">Begin</button>
+        <button class="btn secondary" id="loadBtn">Load progress</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- story screen -->
+  <section id="story" class="screen" aria-labelledby="storyTitle">
+    <div class="card" id="cardStory">
+      <h2 id="storyTitle" style="margin:0;color:var(--accent)">Chapter 1</h2>
+
+      <!-- long letter split into twenty parts -->
+      <div id="p1" class="story-part">My Dearest Anshlika, I do not know if words can ever fully capture the way you have settled into my life. When I remember how it started I see 7 July as a small ordinary day that became extraordinary the moment our paths touched. That date is a quiet light for me now and small decisions after it changed the map of my days.</div>
+
+      <div id="p2" class="story-part">The first message I sent you on 4 August feels like a gentle stone thrown into water the circles spread and revealed a surface that reflected something new. My hands shook as I typed because everything felt delicate and important. That single send created a stream of conversation that carried us nearer.</div>
+
+      <div id="p3" class="story-part">Our messages grew and I learned about the small lovable ways your mind worked. We traded jokes and small secrets and each message felt like an invitation. I loved how easy it became to be honest and how we built a shared language of small phrases and memories.</div>
+
+      <div id="p4" class="story-part">I remember our first call my heart raced and words felt both too many and too few. Hearing your voice was like finding the right note in a song. That call was short but it was a proof that sounds can hold tenderness and make distance feel closer.</div>
+
+      <div id="p5" class="story-part">Our first date was a map of tiny details I keep replaying. The way you smiled when you noticed something small the way you tucked your hair the careful way you listened. Time seemed to slow and every ordinary thing felt somehow chosen because you were there.</div>
+
+      <div id="p6" class="story-part">In the year since that first message we shared small rituals and quiet joy. We learned to navigate misunderstandings we learned to apologize and to forgive. The ordinary mornings the silly disagreements the playlists made for each other they all became part of a life I am grateful to share with you.</div>
+
+      <div id="p7" class="story-part">I am not perfect and I have made mistakes. I know I have been impatient sometimes and not always as gentle as I should be. For every time I caused you pain I am sorry. I promise to listen more to be kinder and to hold your heart as carefully as you hold mine.</div>
+
+      <div id="p8" class="story-part" style="position:relative">When my phone broke and our rhythm changed I felt guilty that technology stood between us. I opened my laptop and chose effort over excuse because nothing should stop me from telling you how much you mean to me. That choice is a small truth about priority.</div>
+
+      <div id="p9" class="story-part">There are a thousand small things about you that I adore the way your eyes light when something touches you the small laugh you make when you are surprised the way you say a silly phrase that becomes ours. Those details make up the person I love and my life is better because of them.</div>
+
+      <div id="p10" class="story-part">With you I learned patience about holding space about being present without rushing. Love for me has become less a feeling and more a practice showing up with tenderness even when life is loud. That steady presence has changed how I look at everything.</div>
+
+      <div id="p11" class="story-part">I imagine a morning with small routines making coffee sharing news making room for each other. Those small practices of kindness are the scaffolding of the life I want to build. I want to be the person who remembers the little things that make your day easier and kinder.</div>
+
+      <div id="p12" class="story-part">I want to marry you as soon as our hearts agree. I see a life with laughter with quiet reading in the same room with hands held through heavy things and with parties for small victories. I want to share responsibility and joy and to make a home where we both can grow.</div>
+
+      <div id="p13" class="story-part">This letter is imperfect because words are limited but every imperfect word is honest. Writing from my laptop while my phone is broken is a proof I will try. I will make extra effort to reach you to be present to fix the small inconveniences because you matter more than a device.</div>
+
+      <div id="p14" class="story-part">I am grateful for your patience your laughter and your honesty. You let me be myself while also helping me be better. I am grateful for every conversation every silence and every moment you choose to stay connected to me.</div>
+
+      <div id="p15" class="story-part">I promise to keep learning to keep apologizing to keep mending anything I break and to keep celebrating what we build. I promise to be faithful to the simple acts that make a life soft and steady for both of us.</div>
+
+      <div id="p16" class="story-part">When the world gets heavy I want to be your refuge to listen and to hold to share the load. I will try to bring warmth into difficult days and laughter into ordinary ones. I want to protect our trust and to make sure our home is a place of safety.</div>
+
+      <div id="p17" class="story-part">I imagine small traditions like familiar meals and playlists and jokes only we laugh at. I imagine friends and family gathered and us quiet in the kitchen. I imagine a wedding that feels like us simple and true and full of love.</div>
+
+      <div id="p18" class="story-part">If I have hurt you I am sorry. Apology is not a single word but a change in how I act. I will show care not only in words but by changing my habits to better match the person you deserve.</div>
+
+      <div id="p19" class="story-part">Every day with you is a gift I want to keep unwrapping. The small acts of kindness you show, the bravery in your honesty, the trust you give me all these create a life I am honored to hold. Thank you for being you.</div>
+
+      <div id="p20" class="story-part">You are my love, my best friend, my partner in small things and big things. I want to write the rest of my days with you. For any inconvenience I caused I am sorry. Please take this letter as my promise and my hope and my deep love.</div>
+
+      <div class="controls" style="margin-top:18px">
+        <button class="btn" id="revealBtn">Continue reading</button>
+        <button class="btn secondary" id="saveBtn">Save progress</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- quiz -->
+  <section id="quiz" class="screen" aria-labelledby="quizTitle">
+    <div class="card">
+      <h2 id="quizTitle" style="margin:0;color:var(--accent)">Memory and Play</h2>
+      <div class="quiz" style="margin-top:12px">
+        <p style="font-size:16px">Which date did I send the first message?</p>
+        <div class="options" role="group" aria-label="choices">
+          <button type="button" data-choice="3 Aug">3rd August</button>
+          <button type="button" data-choice="4 Aug">4th August</button>
+          <button type="button" data-choice="5 Aug">5th August</button>
+        </div>
+
+        <div class="checkboxes" style="margin-top:14px">
+          <p style="margin:8px 0">Select memories you remember</p>
+          <label><input type="checkbox" id="m1"><span>Our first message</span></label>
+          <label><input type="checkbox" id="m2"><span>Our first call</span></label>
+          <label><input type="checkbox" id="m3"><span>Our first date</span></label>
+        </div>
+
+        <div style="margin-top:14px">
+          <p style="margin:8px 0">Move the slider to show love level</p>
+          <input type="range" id="loveRange" min="0" max="100" value="80" oninput="updateLove(this.value)">
+          <div style="margin-top:6px"><span id="loveValue">80</span> percent</div>
+        </div>
+
+        <div style="margin-top:16px" class="controls">
+          <button class="btn" id="continueBtn">Continue</button>
+          <button class="btn secondary" id="resetBtn">Reset</button>
+        </div>
+
+        <div id="quizFeedback" style="margin-top:14px;font-weight:700"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- final -->
+  <section id="final" class="screen" aria-labelledby="finalTitle">
+    <div class="card final-proposal">
+      <div style="text-align:center">
+        <div style="font-size:48px">💍</div>
+        <div class="proposal-title" style="font-size:20px;color:var(--accent);font-weight:800">The Question</div>
+        <div class="proposal-name">Will you marry me, Anshlika Apoorav Guleria?</div>
+        <p style="color:var(--muted);max-width:760px;margin:12px auto">Thank you for reading this. I am sorry for the inconvenience my mistakes caused. If your answer is yes I will celebrate you always. If your answer is not yet I will wait and keep growing.</p>
+
+        <div class="controls" style="justify-content:center;margin-top:12px">
+          <button class="btn" id="yesBtn">Yes forever</button>
+          <button class="btn secondary" id="noBtn">Not yet</button>
+        </div>
+
+        <div id="finalResult" style="margin-top:16px;font-weight:800"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- floating decor -->
+<div id="floatingContainer" aria-hidden="true"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+
+  // basic state
+  let revealIndex = 1;
+  const total = 20;
+
+  // show initial first part
+  const first = document.getElementById('p1');
+  if(first) first.classList.add('show'), revealIndex = 2;
+
+  // begin button
+  document.getElementById('beginBtn').addEventListener('click', function(){
+    document.getElementById('welcome').classList.remove('active');
+    document.getElementById('story').classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // reveal button
+  document.getElementById('revealBtn').addEventListener('click', function(){
+    if(revealIndex <= total){
+      const el = document.getElementById('p' + revealIndex);
+      if(el){ el.classList.add('show'); el.scrollIntoView({behavior:'smooth',block:'center'}); }
+      revealIndex++;
+      // if done, reveal quiz control
+      if(revealIndex > total){
+        setTimeout(()=> {
+          document.getElementById('story').classList.remove('active');
+          document.getElementById('quiz').classList.add('active');
+          window.scrollTo({top:0,behavior:'smooth'});
+        }, 700);
+      }
+    }
+  });
+
+  // save progress simple
+  document.getElementById('saveBtn').addEventListener('click', function(){
+    const data = {revealIndex:revealIndex};
+    localStorage.setItem('love_story_progress', JSON.stringify(data));
+    alert('Progress saved');
+  });
+
+  // load
+  document.getElementById('loadBtn').addEventListener('click', function(){
+    const raw = localStorage.getItem('love_story_progress');
+    if(!raw){ alert('No saved progress'); return; }
+    try{
+      const data = JSON.parse(raw);
+      if(data.revealIndex){
+        for(let i=1;i<Math.min(data.revealIndex, total+1); i++){
+          const el = document.getElementById('p' + i);
+          if(el) el.classList.add('show');
+        }
+        revealIndex = data.revealIndex;
+        document.getElementById('welcome').classList.remove('active');
+        document.getElementById('story').classList.add('active');
+        alert('Progress loaded');
+      }
+    }catch(e){ alert('Could not load'); }
+  });
+
+  // quiz option selection handling
+  const optionButtons = Array.from(document.querySelectorAll('.quiz .options button'));
+  optionButtons.forEach(btn => {
+    btn.addEventListener('click', function(){
+      const choice = btn.dataset.choice;
+      quizChoose(choice);
+    });
+  });
+
+  // quizChoose updated to highlight and show feedback
+  window.quizChoose = function(choice){
+    const fb = document.getElementById('quizFeedback');
+    // clear previous highlights
+    optionButtons.forEach(b => b.classList.remove('selected'));
+    // find clicked
+    const clicked = optionButtons.find(b => b.dataset.choice === choice);
+    if(clicked) clicked.classList.add('selected');
+    // feedback
+    if(choice === '4 Aug' || choice === '4th August'){
+      fb.innerText = '✔ Perfect memory You remembered the date';
+      fb.style.color = 'green';
+    } else {
+      fb.innerText = '✦ Close enough Your heart knows what matters';
+      fb.style.color = '#8b0000';
+    }
+    // save last choice to local storage
+    localStorage.setItem('love_quiz_choice', choice);
+  };
+
+  // update love slider with live text and small pulse
+  window.updateLove = function(v){
+    const out = document.getElementById('loveValue');
+    out.innerText = v;
+    // subtle pulse effect
+    out.style.transform = 'scale(1.06)';
+    setTimeout(()=> out.style.transform = 'scale(1)', 180);
+  };
+
+  // continue and reset
+  document.getElementById('continueBtn').addEventListener('click', function(){
+    // save checkbox states
+    const m1 = document.getElementById('m1').checked;
+    const m2 = document.getElementById('m2').checked;
+    const m3 = document.getElementById('m3').checked;
+    const love = document.getElementById('loveRange').value;
+    const choice = localStorage.getItem('love_quiz_choice') || '';
+    const saved = {m1:m1,m2:m2,m3:m3,love:love,choice:choice,time:Date.now()};
+    localStorage.setItem('love_quiz_saved', JSON.stringify(saved));
+    // move to final
+    document.getElementById('quiz').classList.remove('active');
+    document.getElementById('final').classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    document.getElementById('quizFeedback').innerText = '';
+    document.getElementById('m1').checked = false;
+    document.getElementById('m2').checked = false;
+    document.getElementById('m3').checked = false;
+    document.getElementById('loveRange').value = 80;
+    updateLove(80);
+    optionButtons.forEach(b => b.classList.remove('selected'));
+    localStorage.removeItem('love_quiz_choice');
+    localStorage.removeItem('love_quiz_saved');
+  });
+
+  // final submit
+  document.getElementById('yesBtn').addEventListener('click', function(){
+    submitFinal(true);
+  });
+  document.getElementById('noBtn').addEventListener('click', function(){
+    submitFinal(false);
+  });
+
+  window.submitFinal = function(yes){
+    const out = document.getElementById('finalResult');
+    if(yes){
+      out.innerHTML = 'YES I will marry you I am the happiest';
+      confettiBlast();
+    } else {
+      out.innerHTML = 'Thank you I will wait and keep loving you';
+    }
+    localStorage.setItem('love_story_response', JSON.stringify({accepted:yes, time:Date.now()}));
+  };
+
+  // floating decoration
+  (function createFloating(){
+    const parent = document.getElementById('floatingContainer');
+    const symbols = ['❤️','🌸','💖','✨','💫','💝'];
+    for(let i=0;i<24;i++){
+      const el = document.createElement('div');
+      el.className = 'floating';
+      el.innerText = symbols[Math.floor(Math.random()*symbols.length)];
+      el.style.left = (Math.random()*100) + 'vw';
+      el.style.top = (90 + Math.random()*40) + 'vh';
+      el.style.fontSize = (12 + Math.random()*28) + 'px';
+      parent.appendChild(el);
+      const dur = 9000 + Math.random()*12000;
+      el.animate([
+        { transform: 'translateY(0) translateX(0)', opacity:0 },
+        { transform: 'translateY(-120vh) translateX(' + ((Math.random()-0.5)*200) + 'px)', opacity:0.95 }
+      ], {duration:dur, iterations:Infinity, delay: Math.random()*2000});
+    }
+  })();
+
+  // hidden heart handler
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.classList && e.target.classList.contains('hidden-heart')){
+      e.target.style.transform = 'scale(1.6)';
+      setTimeout(()=> e.target.style.transform = 'scale(1)', 450);
+      const msgs = ['This is our secret','You found a tiny love note','Forever yours','I love you so much'];
+      setTimeout(()=> alert(msgs[Math.floor(Math.random()*msgs.length)]), 180);
+    }
+  });
+
+  // confetti
+  function confettiBlast(){
+    for(let i=0;i<120;i++){
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.width = c.style.height = (7 + Math.random()*10) + 'px';
+      c.style.background = ['#ff4d94','#ffd166','#ff99bb','#ffd1e6','#ff6b9d'][Math.floor(Math.random()*5)];
+      c.style.position = 'fixed';
+      c.style.left = (Math.random()*100) + 'vw';
+      c.style.top = '-30px';
+      c.style.borderRadius = '50%';
+      c.style.zIndex = 9999;
+      document.body.appendChild(c);
+      setTimeout(()=> {
+        c.style.transition = 'transform 4s linear, opacity 3.8s linear';
+        c.style.transform = 'translateY(120vh) rotate(' + (Math.random()*720) + 'deg)';
+        c.style.opacity = '0';
+      }, 50 + Math.random()*300);
+      setTimeout(()=> { if(c.parentNode) c.parentNode.removeChild(c); }, 4200);
+    }
+  }
+
+  // initialize slider display
+  updateLove(document.getElementById('loveRange').value);
+
+}); // dom ready
+</script>
+</body>
+</html>
